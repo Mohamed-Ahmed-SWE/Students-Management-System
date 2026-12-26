@@ -4,6 +4,13 @@ A desktop program for students, courses, grades and graduation, written in **Pyt
 
 It was one of my first projects at university.
 
+![The overview page](docs/screenshots/overview.png)
+
+## Demo video
+
+<!-- PUT THE VIDEO LINK HERE -->
+[Watch the demo](docs/demo.mp4)
+
 ## Features
 
 - **Overview:** the number of expected graduates, their programs, terms and CGPA in charts
@@ -12,6 +19,18 @@ It was one of my first projects at university.
 - **Grades:** a chart for each student, the number of students in each course, and an HTML report
 - **Excel import:** read the students from the university's sheet, and update them later from a newer one
 - **Light and dark mode:** the program remembers your choice
+
+## Screenshots
+
+| Graduation | Grades |
+|---|---|
+| ![Students who need a petition](docs/screenshots/graduation.png) | ![One student's grades in a chart](docs/screenshots/grades.png) |
+
+Dark mode:
+
+![The overview page in dark mode](docs/screenshots/dark.png)
+
+The numbers in the pictures and the video are real. The names and codes are replaced, for privacy.
 
 ## How it works
 
@@ -44,11 +63,13 @@ pip install -r requirements.txt
 python GUI.py
 ```
 
+To try it with data, press **Import Excel** and choose `sample/students.xlsx`.
+
 For the terminal menu, run `python main.py`. For the tests, run `python -m unittest discover -s tests -t .`
 
 ## Your data
 
-Everything is saved in the `data` folder on your computer. Git ignores the students, the grades and the Excel files, so they are not uploaded. The program starts empty, with the courses only.
+Everything is saved in the `data` folder on your computer. Git ignores the students, the grades and your Excel files, so they are not uploaded. The program starts empty, with the courses only.
 
 The Excel sheet needs the columns `ID` and `Name`. It also reads `Program`, `Gender`, `Level`, `CGPA`, `Passed CH`, `Registered CH`, `Remaining CH`, `Remain after fall`, `Internship 1`, `Internship 2`, `Expected Graduation Semester`, `Advisor` and `Program Head`.
 

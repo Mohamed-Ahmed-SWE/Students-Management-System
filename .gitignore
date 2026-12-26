@@ -7,3 +7,4 @@ data/*
 !data/courses.json
 *.xlsx
 *.xls
+!sample/students.xlsx

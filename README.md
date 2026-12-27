@@ -8,7 +8,11 @@ It was one of my first projects at university.
 
 ## Demo video
 
-<!-- PUT THE VIDEO LINK HERE -->
+
+
+https://github.com/user-attachments/assets/4d85fbe4-2783-4fc5-a52f-19eacbd1edf8
+
+
 [Watch the demo](docs/demo.mp4)
 
 ## Features

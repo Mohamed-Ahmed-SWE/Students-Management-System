@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Student data stays on this computer
+data/*
+!data/courses.json
+*.xlsx
+*.xls
+!sample/students.xlsx

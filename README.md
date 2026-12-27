@@ -1,43 +1,80 @@
-# Students-Management-System
-A simple, colorful, and user-friendly Python application to manage students, courses, and grades.
-Ideal for educational environments and learning purposes. Includes both command-line and customizable GUI (Tkinter) interfaces.
+# Students Management System
+
+A desktop program for students, courses, grades and graduation, written in **Python** with **CustomTkinter**. It works on Windows and Linux, in light and dark mode, and also as a menu in the terminal.
+
+It was one of my first projects at university.
+
+![The overview page](docs/screenshots/overview.png)
+
+## Demo video
+
+<!-- PUT THE VIDEO LINK HERE -->
+[Watch the demo](docs/demo.mp4)
 
 ## Features
-![Screenshot 2025-06-07 073033](https://github.com/user-attachments/assets/2317e7b3-f50b-4e78-becd-095a571afd6d)
 
-![Screenshot 2025-06-07 122245](https://github.com/user-attachments/assets/82a2edf6-f95c-4d5f-ab3a-780710190fbd)
+- **Overview:** the number of expected graduates, their programs, terms and CGPA in charts
+- **Graduation:** who graduates in spring or summer, who needs a petition, and whose internship is missing
+- **Students and courses:** add, edit, remove, search, filter and sort
+- **Grades:** a chart for each student, the number of students in each course, and an HTML report
+- **Excel import:** read the students from the university's sheet, and update them later from a newer one
+- **Light and dark mode:** the program remembers your choice
 
-![Screenshot 2025-06-07 122536](https://github.com/user-attachments/assets/69792ea6-78dc-4423-983d-ff4fe6a457b5)
+## Screenshots
 
-![Screenshot 2025-06-07 122304](https://github.com/user-attachments/assets/2c02e731-336b-4af1-b7e4-5eae4f56e38f)
+| Graduation | Grades |
+|---|---|
+| ![Students who need a petition](docs/screenshots/graduation.png) | ![One student's grades in a chart](docs/screenshots/grades.png) |
 
-![Screenshot 2025-06-07 122546](https://github.com/user-attachments/assets/2445fa07-6e91-4126-bfe6-0da627a5e3d1)
+Dark mode:
 
-![Screenshot 2025-06-07 122343](https://github.com/user-attachments/assets/d63f9966-14ed-47c9-ac7b-4e1681f5c444)
+![The overview page in dark mode](docs/screenshots/dark.png)
 
-![Screenshot 2025-06-07 122848](https://github.com/user-attachments/assets/ef211b18-9e0b-4d1b-8d8e-d727b2e52b5b)
+The numbers in the pictures and the video are real. The names and codes are replaced, for privacy.
 
-- **Student Management**: Add, list, and delete student records
-- **Course Management**: Create and manage courses
-- **Grade Recording**: Assign grades per student and course
-- **HTML Reports**: Export final results per student as a styled HTML file
-- **Data Visualization**:
-  - 📊 Bar charts for student grades
-  - 🥧 Pie charts for course enrollment
+## How it works
 
+```mermaid
+flowchart LR
+    G[GUI.py<br>window] --> S[services.py<br>rules]
+    M[main.py<br>terminal menu] --> S
+    X[excel_import.py] --> S
+    S --> T[storage.py<br>files]
+    T --> D[(data/)]
+```
 
-## 🗂 File Structure
+| File | What it does |
+|---|---|
+| `app/models.py` | Student, Course and Grade |
+| `app/storage.py` | Reads and saves the files |
+| `app/services.py` | Checks the values and applies the rules |
+| `app/graduation.py` | Counts terms, petitions and internships |
+| `app/excel_import.py` | Reads the Excel sheet |
+| `app/reports.py` | Makes the HTML report |
+| `app/menu.py` | The terminal menu |
+| `app/ui/` | The window: colours, charts, shared parts and pages |
 
-| File              | Description                                       |
-|-------------------|---------------------------------------------------|
-| `main.py`         | Main CLI application to manage students, courses, and grades |
-| `gui.py` _(opt)_  | Simple GUI using Tkinter for entering student data |
-| `students.json`   | Stores student data in JSON format                |
-| `courses.json`    | Stores course information                         |
-| `grades.csv`      | Stores student-course-grade mappings              |
-| `*_report.html`   | HTML reports auto-generated per student           |
+## How to run
 
-## 🛠️ Requirements
-- **Language**: Python 3
-- **UI**: Tkinter (optional)
-- **Charts**: `matplotlib` for visual output
+You need Python 3.11 or later. On Linux, also install Tkinter: `sudo apt install python3-tk`
+
+```
+pip install -r requirements.txt
+python GUI.py
+```
+
+To try it with data, press **Import Excel** and choose `sample/students.xlsx`.
+
+For the terminal menu, run `python main.py`. For the tests, run `python -m unittest discover -s tests -t .`
+
+## Your data
+
+Everything is saved in the `data` folder on your computer. Git ignores the students, the grades and your Excel files, so they are not uploaded. The program starts empty, with the courses only.
+
+The Excel sheet needs the columns `ID` and `Name`. It also reads `Program`, `Gender`, `Level`, `CGPA`, `Passed CH`, `Registered CH`, `Remaining CH`, `Remain after fall`, `Internship 1`, `Internship 2`, `Expected Graduation Semester`, `Advisor` and `Program Head`.
+
+The limits for spring hours and petitions are two numbers at the top of `app/graduation.py`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

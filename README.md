@@ -2,7 +2,7 @@
 
 A desktop program for students, courses, grades and graduation, written in **Python** with **CustomTkinter**. It works on Windows and Linux, in light and dark mode, and also as a menu in the terminal.
 
-It was one of my first projects at university.
+It was one of my first projects at university. Built alone for the Python course, in the first term of year 1.
 
 ![The overview page](docs/screenshots/overview.png)
 
